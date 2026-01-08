@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Multi-level Nested Dropdown</title>
+    <style>
+        /* Custom scrollbar */
+        .dropdown-menu::-webkit-scrollbar,
+        .nested-dropdown::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .dropdown-menu::-webkit-scrollbar-track,
+        .nested-dropdown::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 5px;
+        }
+
+        .dropdown-menu::-webkit-scrollbar-thumb,
+        .nested-dropdown::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 5px;
+        }
+
+        .dropdown-menu::-webkit-scrollbar-thumb:hover,
+        .nested-dropdown::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* Smooth transitions */
+        .dropdown-menu,
+        .nested-dropdown {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+        }
+
+        .dropdown-menu.active,
+        .nested-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0s;
+        }
+
+        .nested-dropdown {
+            position: fixed;
+            transform: translate(-10px, 0);
+        }
+    </style>
+</head>
+
+<body class="py-40 px-20 bg-gray-100">
+
+    <div class="relative inline-block">
+        <!-- Trigger Button -->
+        <button id="mainButton"
+            class="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors font-medium shadow-md">
+            Open Dropdown
+        </button>
+
+        <!-- Main Dropdown Menu -->
+        <ul id="mainDropdown" class="dropdown-menu absolute left-0 top-full w-80 max-h-96 overflow-y-auto bg-white shadow-xl rounded-lg border border-gray-200 z-50">
+            <li class="px-4 py-3 hover:bg-blue-50 cursor-pointer transition-colors border-b border-gray-100">
+                <div class="font-medium text-gray-800">Option 1</div>
+                <div class="text-sm text-gray-500">Description for option 1</div>
+            </li>
+            <li class="px-4 py-3 hover:bg-blue-50 cursor-pointer transition-colors border-b border-gray-100">
+                <div class="font-medium text-gray-800">Option 1</div>
+                <div class="text-sm text-gray-500">Description for option 1</div>
+            </li>
+            <li class="px-4 py-3 hover:bg-blue-50 cursor-pointer transition-colors border-b border-gray-100">
+                <div class="font-medium text-gray-800">Option 1</div>
+                <div class="text-sm text-gray-500">Description for option 1</div>
+            </li>
+            <li class="px-4 py-3 hover:bg-blue-50 cursor-pointer transition-colors border-b border-gray-100">
+                <div class="font-medium text-gray-800">Option 1</div>
+                <div class="text-sm text-gray-500">Description for option 1</div>
+            </li>
+            <li class="px-4 py-3 hover:bg-blue-50 cursor-pointer transition-colors border-b border-gray-100">
+                <div class="font-medium text-gray-800">Option 1</div>
+                <div class="text-sm text-gray-500">Description for option 1</div>
+            </li>
+            <li class="px-4 py-3 hover:bg-blue-50 cursor-pointer transition-colors border-b border-gray-100">
+                <div class="font-medium text-gray-800">Option 1</div>
+                <div class="text-sm text-gray-500">Description for option 1</div>
+            </li>
+            <li class="px-4 py-3 hover:bg-blue-50 cursor-pointer transition-colors border-b border-gray-100">
+                <div class="font-medium text-gray-800">Option 1</div>
+                <div class="text-sm text-gray-500">Description for option 1</div>
+            </li>
+            <li class="px-4 py-3 hover:bg-blue-50 cursor-pointer transition-colors border-b border-gray-100"
+                data-dropdown="nested1">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="font-medium text-gray-800">Option 2 - Has Submenu</div>
+                        <div class="text-sm text-gray-500">Hover to see more options</div>
+                    </div>
+                    <span class="text-gray-400 text-lg"> > </span>
+                </div>
+            </li>
+            <li class="px-4 py-3 hover:bg-blue-50 cursor-pointer transition-colors border-b border-gray-100">
+                <div class="font-medium text-gray-800">Option 3</div>
+                <div class="text-sm text-gray-500">Description for option 3</div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Nested Dropdown Level 1 -->
+    <ul id="nested1"
+        class="nested-dropdown w-72 max-h-80 overflow-y-auto bg-white shadow-xl rounded-lg border border-gray-200 z-50">
+        <li class="px-4 py-3 hover:bg-green-50 cursor-pointer transition-colors border-b border-gray-100" >
+            <div class="font-medium text-gray-800">Sub Option 1</div>
+            <div class="text-sm text-gray-500">First nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-green-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Sub Option 1</div>
+            <div class="text-sm text-gray-500">First nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-green-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Sub Option 1</div>
+            <div class="text-sm text-gray-500">First nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-green-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Sub Option 1</div>
+            <div class="text-sm text-gray-500">First nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-green-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Sub Option 1</div>
+            <div class="text-sm text-gray-500">First nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-green-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Sub Option 1</div>
+            <div class="text-sm text-gray-500">First nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-green-50 cursor-pointer transition-colors border-b border-gray-100"
+            data-dropdown="nested2">
+            <div class="flex items-center justify-between">
+                <div>
+                    <div class="font-medium text-gray-800">Sub Option 2 - Nested Again</div>
+                    <div class="text-sm text-gray-500">Hover to see deeper options</div>
+                </div>
+                <span class="text-gray-400 text-lg"> > </span>
+            </div>
+        </li>
+    </ul>
+
+    <!-- Nested Dropdown Level 2 -->
+    <ul id="nested2"
+        class="nested-dropdown w-64 max-h-72 overflow-y-auto bg-white shadow-xl rounded-lg border border-gray-200 z-50">
+        <li class="px-4 py-3 hover:bg-yellow-50 cursor-pointer transition-colors border-b border-gray-100" data-dropdown="nested3">
+            <div class="font-medium text-gray-800">Deep Option 1 ></div>
+            <div class="text-sm text-gray-500">Second level nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-yellow-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Deep Option 1</div>
+            <div class="text-sm text-gray-500">Second level nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-yellow-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Deep Option 1</div>
+            <div class="text-sm text-gray-500">Second level nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-yellow-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Deep Option 1</div>
+            <div class="text-sm text-gray-500">Second level nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-yellow-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Deep Option 1</div>
+            <div class="text-sm text-gray-500">Second level nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-yellow-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Deep Option 1</div>
+            <div class="text-sm text-gray-500">Second level nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-yellow-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Deep Option 2</div>
+            <div class="text-sm text-gray-500">Second level nested option</div>
+        </li>
+    </ul>
+
+    <ul id="nested3"
+        class="nested-dropdown w-64 max-h-72 overflow-y-auto bg-white shadow-xl rounded-lg border border-gray-200 z-50">
+        <li class="px-4 py-3 hover:bg-yellow-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Deep Option 1</div>
+            <div class="text-sm text-gray-500">Second level nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-yellow-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Deep Option 1</div>
+            <div class="text-sm text-gray-500">Second level nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-yellow-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Deep Option 1</div>
+            <div class="text-sm text-gray-500">Second level nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-yellow-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Deep Option 1</div>
+            <div class="text-sm text-gray-500">Second level nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-yellow-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Deep Option 1</div>
+            <div class="text-sm text-gray-500">Second level nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-yellow-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Deep Option 1</div>
+            <div class="text-sm text-gray-500">Second level nested option</div>
+        </li>
+        <li class="px-4 py-3 hover:bg-yellow-50 cursor-pointer transition-colors border-b border-gray-100">
+            <div class="font-medium text-gray-800">Deep Option 2</div>
+            <div class="text-sm text-gray-500">Second level nested option</div>
+        </li>
+    </ul>
+
+<script>
+    const mainButton = document.getElementById('mainButton');
+    const mainDropdown = document.getElementById('mainDropdown');
+    const allDropdowns = document.querySelectorAll('.dropdown-menu, .nested-dropdown');
+    function getAncestorDropdowns(el) {
+        const ancestors = [];
+        let parent = el.closest('.dropdown-menu, .nested-dropdown');
+        while (parent) {
+            ancestors.push(parent);
+            const trigger = document.querySelector(`[data-dropdown="${parent.id}"]`);
+            parent = trigger ? trigger.closest('.dropdown-menu, .nested-dropdown') : null;
+        }
+        return ancestors;
+    }
+    document.querySelectorAll('li').forEach(li => {
+        li.addEventListener('mouseenter', (e) => {
+            e.stopPropagation();
+            const targetId = li.getAttribute('data-dropdown');
+            const targetDropdown = targetId ? document.getElementById(targetId) : null;
+            const ancestors = getAncestorDropdowns(li);
+            const activeChain = [...ancestors];
+            if (targetDropdown) activeChain.push(targetDropdown);
+            allDropdowns.forEach(dd => {
+                if (!activeChain.includes(dd)) {
+                    dd.classList.remove('active');
+                }
+            });
+            if (targetDropdown) {
+                const rect = li.getBoundingClientRect();
+                targetDropdown.style.left = `${rect.right}px`;
+                targetDropdown.classList.add('active');
+            }
+        });
+    });
+
+    // Opening the First Level
+    mainButton.addEventListener('mouseenter', () => {
+        mainDropdown.classList.add('active');
+    });
+
+    // Global Close Logic: When mouse leaves the entire menu system
+    document.addEventListener('mousemove', (e) => {
+        const isOverMenu = e.target.closest('.dropdown-menu') ||
+            e.target.closest('.nested-dropdown') ||
+            e.target === mainButton;
+
+        if (!isOverMenu) {
+            allDropdowns.forEach(dd => dd.classList.remove('active'));
+        }
+    });
+</script>
+</body>
+</html>
